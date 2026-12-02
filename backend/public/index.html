@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>StagePilot | Gestion des Demandes de Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation & Role Switcher -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" onclick="resetHome(); return false;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">StagePilot</span>
+          <span class="brand-sub">Circuit des demandes de stage</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <!-- Quick Demo Role Switcher -->
+        <div class="demo-switcher" role="group" aria-label="Bascule rapide de demonstration">
+          <label for="demoAccountSelect" class="switcher-label">Session demo :</label>
+          <select id="demoAccountSelect" class="switcher-select" onchange="switchDemoAccount(this.value)">
+            <option value="firas@univ.tn">Firas Ben Yacoub (Etudiant DSI)</option>
+            <option value="sarra@univ.tn">Sarra Trabelsi (Etudiante RSI)</option>
+            <option value="nihel.sahli@univ.tn">Madame Nihel Sahli (Responsable Stages)</option>
+            <option value="karim@vermeg.tn">Karim Mansouri (Responsable Vermeg)</option>
+          </select>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="notif-wrap">
+          <button id="notifToggleBtn" class="icon-btn" type="button" onclick="toggleNotifications()" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="notifCountBadge" class="notif-count" style="display: none;">0</span>
+          </button>
+
+          <div id="notifPopover" class="notif-popover" style="display: none;" role="region" aria-label="Centre de notifications">
+            <div class="notif-popover-head">
+              <strong>Notifications</strong>
+              <button type="button" class="text-btn" onclick="markAllNotificationsRead()">Tout marquer lu</button>
+            </div>
+            <div id="notifList" class="notif-list"></div>
+          </div>
+        </div>
+
+        <!-- Auth Modal Trigger -->
+        <button id="loginModalBtn" class="btn btn-outline btn-sm" type="button" onclick="openModal('loginModal')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          <span>Connexion</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main-workspace">
+
+    <!-- Welcome Banner & Flux en Direct -->
+    <section id="welcomeStage" class="welcome-stage" aria-label="Synthese d'accueil StagePilot">
+      <div id="welcomeCollapsedBar" class="welcome-collapsed-bar" style="display: none;">
+        <span id="welcomeCollapsedTitle" class="welcome-collapsed-title">Bienvenue, Firas Ben Yacoub</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleWelcomeStage()">Afficher l'accueil</button>
+      </div>
+
+      <div id="welcomeBody" class="welcome-grid">
+        <div class="welcome-copy">
+          <span id="welcomeEyebrow" class="mono-tag">Espace Etudiant</span>
+          <h2 id="welcomeHeading" class="welcome-heading">Bienvenue, Firas Ben Yacoub</h2>
+          <p id="welcomeSubtitle" class="welcome-subtitle">Consultez les sujets ouverts, evaluez votre compatibilite et suivez chaque dossier en direct.</p>
+
+          <div id="welcomeMetrics" class="welcome-metrics">
+            <div class="welcome-metric-pill">
+              <span class="metric-label">Sujets ouverts</span>
+              <strong id="welcomeMetricOpen" class="metric-val mono-num">0</strong>
+            </div>
+            <div class="welcome-metric-pill">
+              <span id="welcomeMetricSecondLabel" class="metric-label">Vos demandes</span>
+              <strong id="welcomeMetricSecond" class="metric-val mono-num">0</strong>
+            </div>
+            <div class="welcome-metric-pill">
+              <span class="metric-label">Places disponibles</span>
+              <strong id="welcomeMetricSeats" class="metric-val mono-num">0</strong>
+            </div>
+          </div>
+
+          <div class="welcome-actions">
+            <button type="button" id="welcomeCtaBtn" class="btn btn-primary" onclick="handleWelcomeCta()">Explorer les sujets</button>
+            <button type="button" id="welcomeToggleBtn" class="btn btn-outline btn-sm" onclick="toggleWelcomeStage()">Masquer l'accueil</button>
+          </div>
+        </div>
+
+        <div id="liveFlowPanel" class="live-flow-panel" aria-label="Flux en direct des demandes">
+          <div class="flow-panel-head">
+            <span class="flow-panel-title">Flux en direct des demandes</span>
+            <span id="flowTotalPill" class="mono-tag">0 dossiers</span>
+          </div>
+
+          <div class="flow-funnel" role="group" aria-label="Etapes du flux des candidatures">
+            <button type="button" class="flow-stage-btn flow-stage-cobalt" onclick="handleFlowStageClick('catalogue')">
+              <span class="flow-stage-kicker">Catalogue</span>
+              <strong id="flowOpenCount" class="flow-stage-val mono-num">0 sujets</strong>
+              <span id="flowSeatsSub" class="flow-stage-sub">0 places ouvertes</span>
+            </button>
+
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+
+            <button type="button" class="flow-stage-btn flow-stage-amber" onclick="handleFlowStageClick('triage')">
+              <span class="flow-stage-kicker">Triage Responsable</span>
+              <strong id="flowPendingCount" class="flow-stage-val mono-num">0 en attente</strong>
+              <span class="flow-stage-sub">Soumise / En examen</span>
+            </button>
+
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+
+            <button type="button" class="flow-stage-btn flow-stage-emerald" onclick="handleFlowStageClick('valides')">
+              <span class="flow-stage-kicker">Stages Valides</span>
+              <strong id="flowAcceptedCount" class="flow-stage-val mono-num">0 acceptes</strong>
+              <span class="flow-stage-sub">Accords prets</span>
+            </button>
+          </div>
+
+          <div id="latestActivityCard" class="latest-activity-card">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identity & Mode Context Strip -->
+    <section class="identity-strip" aria-label="Contexte utilisateur">
+      <div class="identity-meta">
+        <span id="roleStamp" class="role-pill">ETUDIANT</span>
+        <span id="userFullName" class="identity-name">Firas Ben Yacoub</span>
+        <span id="userMatricule" class="mono-tag">ETU-2026-014</span>
+        <span id="userFiliere" class="identity-filiere">Filiere DSI</span>
+      </div>
+      <div id="studentSkillsBar" class="skills-bar">
+        <span class="skills-label">Mes competences :</span>
+        <div id="studentSkillsChips" class="skills-chips"></div>
+      </div>
+    </section>
+
+    <!-- ================= VUE ETUDIANT ================= -->
+    <div id="studentWorkspace" class="student-layout">
+
+      <!-- Left Rail: Active Dossier Pipeline (Circuit du Dossier) -->
+      <aside class="dossier-rail" aria-label="Circuit du dossier de stage">
+        <div class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Circuit de mes demandes</h2>
+              <p class="panel-sub">Suivi en direct du traitement</p>
+            </div>
+            <span id="studentRequestsCount" class="mono-tag">0</span>
+          </div>
+
+          <div id="studentRequestsSelector" class="dossier-tabs" role="tablist" aria-label="Mes demandes soumises"></div>
+
+          <div id="activeDossierDetail" class="dossier-detail">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Column: Sujets de stage disponibles -->
+      <section class="subjects-column" aria-label="Catalogue des sujets de stage">
+        <div class="section-head">
+          <div>
+            <h1 class="page-heading">Sujets de stage disponibles</h1>
+            <p class="page-lead">Consultez les sujets, verifiez votre compatibilite et soumettez votre demande.</p>
+          </div>
+        </div>
+
+        <!-- Student Summary Strip (Tableau de synthese) -->
+        <section id="studentSummaryStrip" class="student-summary-strip" aria-label="Tableau de synthese etudiant">
+          <div class="gauge-block">
+            <svg class="radial-gauge" width="76" height="76" viewBox="0 0 84 84" aria-hidden="true">
+              <circle class="gauge-track" cx="42" cy="42" r="34"></circle>
+              <circle id="studentGaugeCircle" class="gauge-fill" cx="42" cy="42" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"></circle>
+            </svg>
+            <div class="gauge-copy">
+              <div class="gauge-title-row">
+                <span class="summary-kicker">Compatibilite moyenne</span>
+                <strong id="studentGaugePct" class="gauge-pct mono-num">0%</strong>
+              </div>
+              <div id="studentGaugeSub" class="gauge-sub">Meilleur profil : 0/0 criteres</div>
+            </div>
+          </div>
+
+          <div class="summary-pills">
+            <div class="summary-pill">
+              <span class="summary-pill-label">Soumises</span>
+              <strong id="sumSoumises" class="summary-pill-val mono-num">0</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">En examen</span>
+              <strong id="sumEnExamen" class="summary-pill-val mono-num">0</strong>
+            </div>
+            <div class="summary-pill summary-pill-ok">
+              <span class="summary-pill-label">Acceptees</span>
+              <strong id="sumAcceptees" class="summary-pill-val mono-num">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filters Toolbar -->
+        <div class="filters-bar">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Rechercher un sujet, une entreprise, un code..." oninput="applySubjectFilters()">
+          </div>
+
+          <div class="filter-controls">
+            <select id="filterType" class="filter-select" onchange="applySubjectFilters()" aria-label="Type de stage">
+              <option value="TOUS">Tous types</option>
+              <option value="PFE">PFE (16 sem.)</option>
+              <option value="PERFECTIONNEMENT">Perfectionnement (4 sem.)</option>
+              <option value="INITIATION">Initiation (4 sem.)</option>
+            </select>
+
+            <select id="filterFiliere" class="filter-select" onchange="applySubjectFilters()" aria-label="Filiere cible">
+              <option value="TOUTES">Toutes filieres</option>
+              <option value="DSI">DSI</option>
+              <option value="RSI">RSI</option>
+              <option value="SEM">SEM</option>
+            </select>
+
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filterOpenOnly" onchange="applySubjectFilters()">
+              <span>Places disponibles uniquement</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Subjects List -->
+        <div id="subjectsGrid" class="subjects-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= VUE RESPONSABLE ================= -->
+    <div id="supervisorWorkspace" class="supervisor-layout" style="display: none;">
+      <div class="supervisor-header">
+        <div>
+          <h1 class="page-heading">Validation des demandes de stage</h1>
+          <p class="page-lead">Consultez les dossiers transmis, gerez les sujets ouverts et exportez le suivi.</p>
+        </div>
+        <div class="supervisor-actions">
+          <button type="button" id="exportCsvBtn" class="btn btn-outline" onclick="exportDemandesCsv()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Exporter CSV</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="openCreateTopicModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Publier un sujet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Real DB KPIs -->
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <span class="kpi-label">A traiter</span>
+          <strong id="kpiPending" class="kpi-value mono-num">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Acceptees</span>
+          <strong id="kpiAccepted" class="kpi-value kpi-ok mono-num">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Refusees</span>
+          <strong id="kpiRejected" class="kpi-value kpi-ko mono-num">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Places ouvertes</span>
+          <strong id="kpiSeats" class="kpi-value mono-num">0</strong>
+        </div>
+      </div>
+
+      <!-- Supervisor Decision Breakdown Bar -->
+      <section id="supervisorBreakdownCard" class="decision-breakdown-card" aria-label="Repartition des decisions">
+        <div class="breakdown-head">
+          <span class="breakdown-title">Repartition des decisions</span>
+          <span id="breakdownSummaryText" class="breakdown-summary mono-num">0% acceptees | 0% en attente | 0% refusees</span>
+        </div>
+        <div class="stacked-bar-track" role="img" aria-label="Proportion des demandes acceptees, en attente et refusees">
+          <span id="segAccepted" class="stacked-seg stacked-seg-accepted" style="flex-grow: 0;"></span>
+          <span id="segPending" class="stacked-seg stacked-seg-pending" style="flex-grow: 0;"></span>
+          <span id="segRejected" class="stacked-seg stacked-seg-rejected" style="flex-grow: 0;"></span>
+        </div>
+      </section>
+
+      <!-- Supervisor View Tabs -->
+      <div class="supervisor-tabs" role="tablist" aria-label="Vues de gestion du responsable">
+        <button type="button" role="tab" class="sup-tab-btn active" data-tab="triage" aria-selected="true" onclick="switchSupervisorTab('triage')">
+          <span>Boite de triage</span>
+          <span id="tabCountTriage" class="tab-count mono-num">0</span>
+        </button>
+        <button type="button" role="tab" class="sup-tab-btn" data-tab="sujets" aria-selected="false" onclick="switchSupervisorTab('sujets')">
+          <span>Gestion des sujets</span>
+          <span id="tabCountSujets" class="tab-count mono-num">0</span>
+        </button>
+        <button type="button" role="tab" class="sup-tab-btn" data-tab="audit" aria-selected="false" onclick="switchSupervisorTab('audit')">
+          <span>Journal d'audit</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Boite de triage -->
+      <div id="panelTriage" class="supervisor-panel" role="tabpanel">
+        <div class="triage-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filtrer les demandes">
+            <button type="button" class="chip-btn active" data-status="ALL" onclick="setInboxFilter('ALL')">Toutes</button>
+            <button type="button" class="chip-btn" data-status="PENDING" onclick="setInboxFilter('PENDING')">A traiter</button>
+            <button type="button" class="chip-btn" data-status="ACCEPTEE" onclick="setInboxFilter('ACCEPTEE')">Acceptees</button>
+            <button type="button" class="chip-btn" data-status="REFUSEE" onclick="setInboxFilter('REFUSEE')">Refusees</button>
+          </div>
+        </div>
+
+        <div class="triage-split">
+          <div id="inboxList" class="inbox-list" role="listbox" aria-label="Liste des demandes recues"></div>
+          <div id="inboxDetail" class="inbox-detail"></div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: Gestion des sujets -->
+      <div id="panelSujets" class="supervisor-panel" role="tabpanel" style="display: none;">
+        <section class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Catalogue des sujets publies</h2>
+              <p class="panel-sub">Cloturez ou reouvrez un sujet a tout moment selon la capacite d accueil.</p>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filtrer les sujets">
+              <button type="button" class="chip-btn sup-topic-filter active" data-topic-status="ALL" onclick="setTopicManageFilter('ALL')">Tous</button>
+              <button type="button" class="chip-btn sup-topic-filter" data-topic-status="OUVERT" onclick="setTopicManageFilter('OUVERT')">Ouverts</button>
+              <button type="button" class="chip-btn sup-topic-filter" data-topic-status="CLOTURE" onclick="setTopicManageFilter('CLOTURE')">Clotures</button>
+            </div>
+          </div>
+          <div id="subjectsManageList" class="subjects-manage-list"></div>
+        </section>
+      </div>
+
+      <!-- Tab Panel 3: Journal d'audit -->
+      <div id="panelAudit" class="supervisor-panel" role="tabpanel" style="display: none;">
+        <section id="auditSection" class="panel-card">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Journal d audit et tracabilite</h2>
+              <p class="panel-sub">Historique horodate des soumissions, clotures, exports et decisions</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fetchAuditLogs()">Actualiser</button>
+          </div>
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Acteur</th>
+                  <th>Action</th>
+                  <th>Reference</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: Soumettre une demande de stage -->
+  <div id="applyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span id="applySubjectCode" class="mono-tag"></span>
+          <h2 id="applyModalTitle" class="modal-title">Soumettre une demande de stage</h2>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('applyModal')" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div id="applyError" class="alert-box alert-error" style="display: none;"></div>
+
+      <div id="applySubjectSummary" class="apply-summary"></div>
+
+      <div class="form-field">
+        <label for="applyMotivation">Lettre de motivation et disponibilites</label>
+        <textarea id="applyMotivation" rows="4" placeholder="Expliquez brievement pourquoi ce sujet correspond a votre parcours et vos projets..."></textarea>
+        <small class="field-hint">Minimum 20 caracteres. Transmise directement au responsable concerne.</small>
+      </div>
+
+      <div class="form-field">
+        <label for="applyLienCv">Lien CV ou portfolio (optionnel)</label>
+        <input type="url" id="applyLienCv" placeholder="https://cv.univ.tn/prenom-nom.pdf">
+        <small class="field-hint">URL publique (PDF, portfolio ou depot) consultable lors de l examen du dossier.</small>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('applyModal')">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="submitApplication()">Envoyer la demande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Fiche d'Accord de Stage (Imprimable) -->
+  <div id="agreementModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="agreementTitle">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-head no-print">
+        <h2 id="agreementTitle" class="modal-title">Attestation d'acceptation de stage &amp; Pre-convention</h2>
+        <button type="button" class="close-btn" onclick="closeModal('agreementModal')" aria-label="Fermer">&times;</button>
+      </div>
+      <div id="agreementSheet" class="agreement-sheet"></div>
+      <div class="modal-actions no-print">
+        <button type="button" class="btn btn-outline" onclick="closeModal('agreementModal')">Fermer</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Publier un nouveau sujet (Responsable) -->
+  <div id="topicModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="topicModalTitle" class="modal-title">Publier un sujet de stage</h2>
+        <button type="button" class="close-btn" onclick="closeModal('topicModal')" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div id="topicError" class="alert-box alert-error" style="display: none;"></div>
+
+      <div class="form-field">
+        <label for="topicTitle">Titre du sujet</label>
+        <input type="text" id="topicTitle" placeholder="Ex: Plateforme de suivi energetique temps reel">
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="topicCompany">Entreprise d accueil</label>
+          <select id="topicCompany"></select>
+        </div>
+        <div class="form-field">
+          <label for="topicType">Type de stage</label>
+          <select id="topicType">
+            <option value="PFE">PFE</option>
+            <option value="PERFECTIONNEMENT">Perfectionnement</option>
+            <option value="INITIATION">Initiation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="topicFiliere">Filiere cible</label>
+          <select id="topicFiliere">
+            <option value="DSI">DSI</option>
+            <option value="RSI">RSI</option>
+            <option value="SEM">SEM</option>
+            <option value="TOUTES">Toutes</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="topicSeats">Places ouvertes</label>
+          <input type="number" id="topicSeats" min="1" max="10" value="2">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="topicSkills">Competences requises (separees par virgules)</label>
+        <input type="text" id="topicSkills" placeholder="Node.js, SQL, JavaScript, UML">
+      </div>
+
+      <div class="form-field">
+        <label for="topicDesc">Description de la mission</label>
+        <textarea id="topicDesc" rows="3" placeholder="Objectifs techniques et livrables attendus..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('topicModal')">Annuler</button>
+        <button type="button" class="btn btn-primary" onclick="submitNewTopic()">Publier le sujet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Connexion manuelle -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="loginModalTitle" class="modal-title">Connexion a StagePilot</h2>
+        <button type="button" class="close-btn" onclick="closeModal('loginModal')" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div id="loginError" class="alert-box alert-error" style="display: none;"></div>
+
+      <div class="form-field">
+        <label for="loginEmail">Adresse e-mail</label>
+        <input type="email" id="loginEmail" value="firas@univ.tn">
+      </div>
+
+      <div class="form-field">
+        <label for="loginPassword">Mot de passe</label>
+        <input type="password" id="loginPassword" value="etudiant123">
+      </div>
+
+      <div class="demo-credentials">
+        <strong>Comptes pre-configures :</strong>
+        <div>
+          <button type="button" class="text-btn" onclick="fillLogin('firas@univ.tn','etudiant123')">Firas (Etudiant)</button> |
+          <button type="button" class="text-btn" onclick="fillLogin('sarra@univ.tn','etudiant123')">Sarra (Etudiante)</button> |
+          <button type="button" class="text-btn" onclick="fillLogin('nihel.sahli@univ.tn','responsable123')">Madame Nihel Sahli (Responsable)</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">Fermer</button>
+        <button type="button" class="btn btn-primary" onclick="submitLogin()">Se connecter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- GSAP 3.12.5 CDN + Application Script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

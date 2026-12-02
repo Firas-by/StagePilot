@@ -1,0 +1,367 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="StagePilot-UML/2.5" version="24.7.0">
+  <diagram id="diagramme_classes" name="diagramme_classes">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="1255" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diagram_title" value="Diagramme de Classes UML 2.5 - StagePilot (Modele Metier &amp; Extensions P2)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="570" y="12" width="640" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ROLE" value="&lt;&lt;enumeration&gt;&gt;&#10;RoleUtilisateur" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="225" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="E_ROLE_attrs" value="ETUDIANT&#10;RESPONSABLE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_ROLE">
+          <mxGeometry y="34" width="225" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TYPE" value="&lt;&lt;enumeration&gt;&gt;&#10;TypeStage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="295" y="56" width="245" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="E_TYPE_attrs" value="PFE&#10;PERFECTIONNEMENT&#10;INITIATION" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_TYPE">
+          <mxGeometry y="34" width="245" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_SUJ" value="&lt;&lt;enumeration&gt;&gt;&#10;StatutSujet" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="570" y="56" width="220" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_SUJ_attrs" value="OUVERT&#10;CLOTURE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_STAT_SUJ">
+          <mxGeometry y="34" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_DEM" value="&lt;&lt;enumeration&gt;&gt;&#10;StatutDemande" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="820" y="56" width="255" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_DEM_attrs" value="SOUMISE&#10;EN_EXAMEN&#10;ACCEPTEE&#10;REFUSEE&#10;RETIREE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_STAT_DEM">
+          <mxGeometry y="34" width="255" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_CONV" value="&lt;&lt;enumeration&gt;&gt;&#10;StatutConvention" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="56" width="250" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="E_STAT_CONV_attrs" value="A_EDITER&#10;SIGNEE_PARTIES&#10;VALIDEE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_STAT_CONV">
+          <mxGeometry y="34" width="250" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="E_NOTIF" value="&lt;&lt;enumeration&gt;&gt;&#10;TypeNotification" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="56" width="315" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="E_NOTIF_attrs" value="INFO&#10;SUCCES&#10;ALERTE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="E_NOTIF">
+          <mxGeometry y="34" width="315" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Entreprise" value="Entreprise" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="265" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="Entreprise_attrs" value="- id : int&#10;- raisonSociale : String&#10;- secteur : String&#10;- ville : String&#10;- contactEmail : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Entreprise">
+          <mxGeometry y="34" width="340" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Entreprise_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Entreprise">
+          <mxGeometry y="144" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Entreprise_methods" value="+ getResume() : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Entreprise">
+          <mxGeometry y="152" width="340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Utilisateur" value="Utilisateur" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="550" y="265" width="390" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Utilisateur_attrs" value="- id : int&#10;- nomComplet : String&#10;- email : String&#10;- motDePasseHash : String&#10;- role : RoleUtilisateur&#10;- dateCreation : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Utilisateur">
+          <mxGeometry y="34" width="390" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Utilisateur_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Utilisateur">
+          <mxGeometry y="164" width="390" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Utilisateur_methods" value="+ verifierMotDePasse(mdp : String) : boolean&#10;+ estResponsable() : boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Utilisateur">
+          <mxGeometry y="172" width="390" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="JournalAudit" value="JournalAudit" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="265" width="345" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="JournalAudit_attrs" value="- id : int&#10;- acteurNom : String&#10;- action : String&#10;- entite : String&#10;- entiteId : String&#10;- details : String&#10;- horodatage : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="JournalAudit">
+          <mxGeometry y="34" width="345" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="JournalAudit_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="JournalAudit">
+          <mxGeometry y="184" width="345" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="JournalAudit_methods" value="+ {static} tracer(acteur, action, details) : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="JournalAudit">
+          <mxGeometry y="192" width="345" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Notification" value="Notification" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="265" width="275" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Notification_attrs" value="- id : int&#10;- titre : String&#10;- message : String&#10;- type : TypeNotification&#10;- lue : boolean&#10;- dateCreation : DateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Notification">
+          <mxGeometry y="34" width="275" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Notification_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Notification">
+          <mxGeometry y="164" width="275" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Notification_methods" value="+ marquerLue() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Notification">
+          <mxGeometry y="172" width="275" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ResponsableStage" value="ResponsableStage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="480" y="530" width="310" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="ResponsableStage_attrs" value="- departement : String&#10;- organisme : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="ResponsableStage">
+          <mxGeometry y="34" width="310" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ResponsableStage_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="ResponsableStage">
+          <mxGeometry y="84" width="310" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="ResponsableStage_methods" value="+ statuerDemande(id, decision, motif) : void&#10;+ basculerStatutSujet(id, statut) : void&#10;+ exporterDemandesCsv() : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="ResponsableStage">
+          <mxGeometry y="92" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Etudiant" value="Etudiant" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="825" y="530" width="305" height="168" as="geometry" />
+        </mxCell>
+        <mxCell id="Etudiant_attrs" value="- matricule : String&#10;- filiere : String&#10;- competences : List&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Etudiant">
+          <mxGeometry y="34" width="305" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Etudiant_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Etudiant">
+          <mxGeometry y="104" width="305" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Etudiant_methods" value="+ soumettreDemande(sujetId, motif) : DemandeStage&#10;+ retirerDemande(id) : void&#10;+ majCompetences(tags : List&lt;String&gt;) : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Etudiant">
+          <mxGeometry y="112" width="305" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="SujetStage" value="SujetStage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="645" width="355" height="376" as="geometry" />
+        </mxCell>
+        <mxCell id="SujetStage_attrs" value="- id : int&#10;- code : String&#10;- titre : String&#10;- description : String&#10;- typeStage : TypeStage&#10;- filiereCible : String&#10;- dureeSemaines : int&#10;- lieu : String&#10;- competencesRequises : List&lt;String&gt;&#10;- placesTotal : int&#10;- placesRestantes : int&#10;- dateCloture : Date&#10;- statut : StatutSujet" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="SujetStage">
+          <mxGeometry y="34" width="355" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="SujetStage_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="SujetStage">
+          <mxGeometry y="304" width="355" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="SujetStage_methods" value="+ estDisponible() : boolean&#10;+ decrementerPlaces() : void&#10;+ basculerStatutSujet(statut : StatutSujet) : void&#10;+ calculerCompatibilite(comp : List&lt;String&gt;) : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="SujetStage">
+          <mxGeometry y="312" width="355" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="DemandeStage" value="DemandeStage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.2;swimlaneFillColor=#EFF6FF;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="465" y="745" width="385" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="DemandeStage_attrs" value="- id : int&#10;- reference : String&#10;- statut : StatutDemande&#10;- lettreMotivation : String&#10;- lienCv : String [0..1]&#10;- scoreMatch : int&#10;- totalCriteres : int&#10;- commentaireDecision : String [0..1]&#10;- dateSoumission : DateTime&#10;- dateDecision : DateTime [0..1]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="DemandeStage">
+          <mxGeometry y="34" width="385" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="DemandeStage_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="DemandeStage">
+          <mxGeometry y="244" width="385" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="DemandeStage_methods" value="+ soumettre() : void&#10;+ marquerEnExamen() : void&#10;+ accepter(motif : String) : Stage&#10;+ refuser(motif : String) : void&#10;+ retirer() : void&#10;+ autoRetirerRG11() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="DemandeStage">
+          <mxGeometry y="252" width="385" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Stage" value="Stage" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.0;swimlaneFillColor=#EFF6FF;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="925" y="745" width="345" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="Stage_attrs" value="- id : int&#10;- referenceStage : String&#10;- sujetRetenu : String&#10;- typeStage : TypeStage&#10;- dateAffectation : DateTime&#10;- dateDebut : Date [P2]&#10;- dateFin : Date [P2]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Stage">
+          <mxGeometry y="34" width="345" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Stage_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Stage">
+          <mxGeometry y="184" width="345" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Stage_methods" value="+ verifierUniciteRG11() : boolean&#10;+ genererPreConvention() : Convention" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Stage">
+          <mxGeometry y="192" width="345" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Convention" value="Convention" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;swimlaneFillColor=#FFFFFF;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="745" width="350" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Convention_attrs" value="- id : int&#10;- referenceAccord : String&#10;- statut : StatutConvention&#10;- dateEdition : DateTime&#10;- dateSignature : DateTime [0..1]&#10;- urlDocumentPdf : String [0..1]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="Convention">
+          <mxGeometry y="34" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Convention_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1D4ED8;" vertex="1" parent="Convention">
+          <mxGeometry y="164" width="350" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="Convention_methods" value="+ editerAttestationPDF() : Document&#10;+ validerSignatures() : void [P2]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="Convention">
+          <mxGeometry y="172" width="350" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="SuiviStage" value="SuiviStage [P2]" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="925" y="1030" width="345" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="SuiviStage_attrs" value="- id : int&#10;- dateSuivi : DateTime&#10;- observation : String&#10;- etatAvancement : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="SuiviStage">
+          <mxGeometry y="34" width="345" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="SuiviStage_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#475569;" vertex="1" parent="SuiviStage">
+          <mxGeometry y="124" width="345" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="SuiviStage_methods" value="+ enregistrerVisite() : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="SuiviStage">
+          <mxGeometry y="132" width="345" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="RapportEvaluation" value="RapportEvaluation [P2]" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;swimlaneFillColor=#F8FAFC;fontColor=#1E293B;fontFamily=Helvetica;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="1030" width="350" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="RapportEvaluation_attrs" value="- id : int&#10;- titreRapport : String&#10;- fichierPdf : String&#10;- dateDepot : DateTime&#10;- noteJury : float [0..1]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#141820;" vertex="1" parent="RapportEvaluation">
+          <mxGeometry y="34" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="RapportEvaluation_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#475569;" vertex="1" parent="RapportEvaluation">
+          <mxGeometry y="144" width="350" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="RapportEvaluation_methods" value="+ deposerRapport() : void&#10;+ evaluerSoutenance(note : float) : void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontFamily=Helvetica;fontSize=11;fontColor=#1E3A8A;" vertex="1" parent="RapportEvaluation">
+          <mxGeometry y="152" width="350" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_resp" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=10;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="ResponsableStage" target="Utilisateur">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="530" as="sourcePoint" />
+            <mxPoint x="710" y="475" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="635" y="502" />
+              <mxPoint x="710" y="502" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inh_etu" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=10;strokeColor=#1E3A8A;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Etudiant" target="Utilisateur">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="975" y="530" as="sourcePoint" />
+            <mxPoint x="790" y="475" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="975" y="502" />
+              <mxPoint x="790" y="502" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ent_suj" value="propose" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Entreprise" target="SujetStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="445" as="sourcePoint" />
+            <mxPoint x="210" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_ent_suj_lbl_1" value="1  -entreprise" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_ent_suj">
+          <mxGeometry x="262" y="464" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_ent_suj_lbl_2" value="0..*  -sujets" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_ent_suj">
+          <mxGeometry x="258" y="626" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_resp_suj" value="supervise&#10;1 -&gt; 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="ResponsableStage" target="SujetStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="668" as="sourcePoint" />
+            <mxPoint x="395" y="668" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_resp_dem" value="evalue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="ResponsableStage" target="DemandeStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="698" as="sourcePoint" />
+            <mxPoint x="635" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_resp_dem_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_resp_dem">
+          <mxGeometry x="650" y="708" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_resp_dem_lbl_2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_resp_dem">
+          <mxGeometry x="652" y="734" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_suj_dem" value="recoit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SujetStage" target="DemandeStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="395" y="895" as="sourcePoint" />
+            <mxPoint x="465" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_suj_dem_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_suj_dem">
+          <mxGeometry x="408" y="912" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_suj_dem_lbl_2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_suj_dem">
+          <mxGeometry x="450" y="912" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_etu_dem" value="soumet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Etudiant" target="DemandeStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="835" y="698" as="sourcePoint" />
+            <mxPoint x="835" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_etu_dem_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_etu_dem">
+          <mxGeometry x="850" y="708" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_etu_dem_lbl_2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_etu_dem">
+          <mxGeometry x="854" y="734" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_etu_stage" value="obtient [RG-11]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Etudiant" target="Stage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1035" y="698" as="sourcePoint" />
+            <mxPoint x="1035" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_etu_stage_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_etu_stage">
+          <mxGeometry x="1020" y="708" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_etu_stage_lbl_2" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_etu_stage">
+          <mxGeometry x="1018" y="734" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dem_stage" value="cree" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="DemandeStage" target="Stage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="850" y="855" as="sourcePoint" />
+            <mxPoint x="925" y="855" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dem_stage_lbl_1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_dem_stage">
+          <mxGeometry x="866" y="872" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_dem_stage_lbl_2" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_dem_stage">
+          <mxGeometry x="908" y="872" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_conv" value="edite" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Stage" target="Convention">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="845" as="sourcePoint" />
+            <mxPoint x="1350" y="845" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_stage_conv_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_conv">
+          <mxGeometry x="1282" y="862" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_conv_lbl_2" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_conv">
+          <mxGeometry x="1334" y="862" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_suivi" value="suit [P2]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=none;endFill=0;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Stage" target="SuiviStage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1095" y="977" as="sourcePoint" />
+            <mxPoint x="1095" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_stage_suivi_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_suivi">
+          <mxGeometry x="1110" y="988" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_suivi_lbl_2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_suivi">
+          <mxGeometry x="1114" y="1018" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_rapp" value="evalue [P2]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=none;endFill=0;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Stage" target="RapportEvaluation">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="935" as="sourcePoint" />
+            <mxPoint x="1350" y="1115" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1310" y="935" />
+              <mxPoint x="1310" y="1115" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_stage_rapp_lbl_1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_rapp">
+          <mxGeometry x="1282" y="920" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_stage_rapp_lbl_2" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_stage_rapp">
+          <mxGeometry x="1334" y="1132" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_audit" value="genere" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Utilisateur" target="JournalAudit">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="368" as="sourcePoint" />
+            <mxPoint x="1040" y="368" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_user_audit_lbl_1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_audit">
+          <mxGeometry x="956" y="384" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_audit_lbl_2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=#141820;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="rel_user_audit">
+          <mxGeometry x="1024" y="384" relative="0" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_user_notif" value="recoit (1 -&gt; 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="Utilisateur" target="Notification">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="290" as="sourcePoint" />
+            <mxPoint x="1560" y="265" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="985" y="290" />
+              <mxPoint x="985" y="240" />
+              <mxPoint x="1560" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_dem_notif" value="declenche (0..1 -&gt; 0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="DemandeStage" target="Notification">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="850" y="775" as="sourcePoint" />
+            <mxPoint x="1700" y="370" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="890" y="775" />
+              <mxPoint x="890" y="702" />
+              <mxPoint x="1735" y="702" />
+              <mxPoint x="1735" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

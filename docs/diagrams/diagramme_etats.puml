@@ -1,0 +1,56 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam dpi 180
+skinparam nodesep 75
+skinparam ranksep 65
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 12
+
+skinparam state {
+  BackgroundColor #FAF8F5
+  BorderColor #141820
+  ArrowColor #1D4ED8
+  FontColor #141820
+  AttributeFontColor #475569
+}
+skinparam arrow {
+  Color #1D4ED8
+  FontColor #141820
+  FontSize 11
+}
+
+title Diagramme d'Etats-Transitions UML 2.5 - StagePilot
+
+state "Cycle de Vie : DemandeStage" as CYCLE_DEMANDE {
+  [*] --> SOUMISE : soumettreDemande()\n[sujet OUVERT && pas de doublon]
+
+  SOUMISE : entry / notifierResponsable(), tracerAudit('SOUMISSION')
+
+  SOUMISE --> EN_EXAMEN : marquerEnExamen()\n/ tracerAudit('MISE_EN_EXAMEN')
+  SOUMISE --> ACCEPTEE : accepter()\n[placesRestantes > 0]
+  SOUMISE --> REFUSEE : refuser(motif)\n[motif.length >= 5]
+  SOUMISE --> RETIREE : retirerDemande()\n[etudiantId == auteur]
+
+  EN_EXAMEN : entry / notifierEtudiant('INFO')
+
+  EN_EXAMEN --> ACCEPTEE : accepter()\n[placesRestantes > 0]\n/ decrementerPlaces()
+  EN_EXAMEN --> REFUSEE : refuser(motif)\n[motif.length >= 5]\n/ notifierEtudiant()
+  EN_EXAMEN --> RETIREE : retirerDemande()\n[etudiantId == auteur]
+
+  ACCEPTEE : entry / debloquerAccordImprimable()
+  REFUSEE : entry / afficherMotifRefus()
+  RETIREE : entry / tracerAudit('RETRAIT')
+
+  ACCEPTEE --> [*]
+  REFUSEE --> [*]
+  RETIREE --> [*]
+}
+
+state "Cycle de Vie : SujetStage" as CYCLE_SUJET {
+  [*] --> OUVERT : creerSujet()\n[placesRestantes > 0]
+
+  OUVERT --> CLOTURE : basculerStatutSujet('CLOTURE')\nou [placesRestantes == 0]
+  CLOTURE --> OUVERT : basculerStatutSujet('OUVERT')\n/ tracerAudit('REOUVERTURE_SUJET')
+}
+@enduml

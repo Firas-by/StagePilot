@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="StagePilot-UML/2.5" version="24.7.0">
+  <diagram id="diagramme_sequence" name="diagramme_sequence">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="1075" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diagram_title" value="Diagramme de Sequence UML 2.5 - Workflow Complet StagePilot" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="350" y="12" width="640" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_ETU" value="Etudiant" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="45" y="76" width="80" height="975" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_RESP" value="Responsable&#10;des Stages" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="175" y="76" width="100" height="975" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_UI" value="Interface Web&#10;(ES6 + GSAP)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="355" y="58" width="160" height="993" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_API" value="API REST&#10;(Express + JWT)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="595" y="58" width="160" height="993" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_SVC" value="StageService&#10;(Regles Metier)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=1.5;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="845" y="58" width="170" height="993" as="geometry" />
+        </mxCell>
+        <mxCell id="LL_DB" value="SQLite&#10;(stagepilot.db)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;rounded=1;fillColor=#F8FAFC;strokeColor=#1E3A8A;strokeWidth=1.5;fontColor=#1E3A8A;fontFamily=Helvetica;fontSize=12;fontStyle=1;size=44;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="58" width="150" height="993" as="geometry" />
+        </mxCell>
+        <mxCell id="FRAG_ALT_SUB" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=120;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="385" y="425" width="860" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="FRAG_ALT_DEC" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=120;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.4;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="870" y="706" width="375" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="FRAG_OPT_ADM" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=120;height=26;boundedLbl=1;verticalAlign=top;align=left;spacingLeft=6;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontColor=#334155;fontFamily=Helvetica;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="804" width="1085" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" value="Ouvre catalogue sujets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="184" as="sourcePoint" />
+            <mxPoint x="435" y="184" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="GET /api/sujets (JWT)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="200" as="sourcePoint" />
+            <mxPoint x="675" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="listerSujets(filtres, user)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="216" as="sourcePoint" />
+            <mxPoint x="930" y="216" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="SELECT sujets JOIN entreprises" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="232" as="sourcePoint" />
+            <mxPoint x="1200" y="232" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="Sujets + competences" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="250" as="sourcePoint" />
+            <mxPoint x="930" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="calculerCompatibilite() -&gt; JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="268" as="sourcePoint" />
+            <mxPoint x="675" y="268" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="200 OK (scoreMatch / total)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="284" as="sourcePoint" />
+            <mxPoint x="435" y="284" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="Affiche catalogue + badges" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="302" as="sourcePoint" />
+            <mxPoint x="85" y="302" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="Motivation + lienCv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="358" as="sourcePoint" />
+            <mxPoint x="435" y="358" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="POST /api/demandes {sujetId, motivation, lienCv}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="376" as="sourcePoint" />
+            <mxPoint x="675" y="376" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="soumettreDemande(..., lienCv)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="394" as="sourcePoint" />
+            <mxPoint x="930" y="394" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="Verifie RG-02 (ouvert) &amp; RG-03 (anti-doublon)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="412" as="sourcePoint" />
+            <mxPoint x="1200" y="412" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="INSERT demandes_stage (lienCv) + notif + audit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="468" as="sourcePoint" />
+            <mxPoint x="1200" y="468" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="201 Created (DOS-2026-xxx)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="488" as="sourcePoint" />
+            <mxPoint x="675" y="488" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="201 Created / 409-400 Erreur" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="506" as="sourcePoint" />
+            <mxPoint x="435" y="506" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="Anime Circuit du Dossier (Etape 1)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="538" as="sourcePoint" />
+            <mxPoint x="85" y="538" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="Ouvre Boite de triage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225" y="626" as="sourcePoint" />
+            <mxPoint x="435" y="626" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="GET /api/demandes &amp; /api/notifications" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="644" as="sourcePoint" />
+            <mxPoint x="675" y="644" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m19" value="Statue (Accepter / Refuser)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225" y="662" as="sourcePoint" />
+            <mxPoint x="435" y="662" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m20" value="PATCH /api/demandes/:id/decision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="678" as="sourcePoint" />
+            <mxPoint x="675" y="678" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m21" value="traiterDemande(id, resp, decision)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="695" as="sourcePoint" />
+            <mxPoint x="930" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m22" value="UPDATE places / auto-retrait RG-11 + notif + audit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="750" as="sourcePoint" />
+            <mxPoint x="1200" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m23" value="Demande mise a jour" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="770" as="sourcePoint" />
+            <mxPoint x="675" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m24" value="200 OK -&gt; Tampon &amp; KPIs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="788" as="sourcePoint" />
+            <mxPoint x="435" y="788" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m25" value="Cloturer/Reouvrir | Export CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="225" y="850" as="sourcePoint" />
+            <mxPoint x="435" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m26" value="PATCH /api/sujets/:id/statut | GET /api/export/demandes.csv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="866" as="sourcePoint" />
+            <mxPoint x="675" y="866" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m27" value="basculerStatutSujet() / exporterDemandesCsv()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="882" as="sourcePoint" />
+            <mxPoint x="930" y="882" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m28" value="UPDATE sujets / SELECT demandes + audit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="930" y="898" as="sourcePoint" />
+            <mxPoint x="1200" y="898" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m29" value="Consulte dossier / notifications" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="968" as="sourcePoint" />
+            <mxPoint x="435" y="968" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m30" value="GET /api/demandes &amp; /api/notifications" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;endSize=9;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="986" as="sourcePoint" />
+            <mxPoint x="675" y="986" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m31" value="Statut final + motif" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="1004" as="sourcePoint" />
+            <mxPoint x="435" y="1004" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m32" value="Tampon + Accord imprimable PDF" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="435" y="1022" as="sourcePoint" />
+            <mxPoint x="85" y="1022" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

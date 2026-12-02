@@ -1,0 +1,11 @@
+{
+  "name": "stagepilot",
+  "version": "1.0.0",
+  "description": "StagePilot - Plateforme universitaire de gestion des demandes de stage",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test"
+  }
+}

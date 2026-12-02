@@ -1,0 +1,172 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam dpi 180
+skinparam nodesep 120
+skinparam ranksep 90
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 12
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #141820
+  HeaderBackgroundColor #F2EFE9
+  FontColor #141820
+}
+skinparam package {
+  BackgroundColor #FAF8F5
+  BorderColor #94A3B8
+  FontColor #475569
+}
+skinparam arrow {
+  Color #1D4ED8
+  FontColor #141820
+  FontSize 11
+}
+
+title Diagramme de Classes UML 2.5 - StagePilot
+
+package "Enumerations Metier" <<rectangle>> {
+  enum RoleUtilisateur {
+    ETUDIANT
+    RESPONSABLE
+  }
+
+  enum TypeStage {
+    PFE
+    PERFECTIONNEMENT
+    INITIATION
+  }
+
+  enum StatutSujet {
+    OUVERT
+    CLOTURE
+  }
+
+  enum StatutDemande {
+    SOUMISE
+    EN_EXAMEN
+    ACCEPTEE
+    REFUSEE
+    RETIREE
+  }
+
+  enum TypeNotification {
+    INFO
+    SUCCES
+    ALERTE
+  }
+
+  RoleUtilisateur -[hidden]right- TypeStage
+  TypeStage -[hidden]right- StatutSujet
+  StatutSujet -[hidden]right- StatutDemande
+  StatutDemande -[hidden]right- TypeNotification
+}
+
+class Utilisateur {
+  - id : int
+  - matricule : String
+  - nomComplet : String
+  - email : String
+  - motDePasseHash : String
+  - role : RoleUtilisateur
+  - filiere : String
+  - competences : List<String>
+  - dateCreation : DateTime
+  --
+  + verifierMotDePasse(mdp : String) : boolean
+  + majCompetences(tags : List<String>) : void
+  + estResponsable() : boolean
+}
+
+class Entreprise {
+  - id : int
+  - raisonSociale : String
+  - secteur : String
+  - ville : String
+  - contactEmail : String
+  --
+  + getResume() : String
+}
+
+class SujetStage {
+  - id : int
+  - code : String
+  - titre : String
+  - description : String
+  - typeStage : TypeStage
+  - filiereCible : String
+  - dureeSemaines : int
+  - lieu : String
+  - competencesRequises : List<String>
+  - placesTotal : int
+  - placesRestantes : int
+  - dateCloture : Date
+  - statut : StatutSujet
+  --
+  + estDisponible() : boolean
+  + decrementerPlaces() : void
+  + basculerStatutSujet(statut : StatutSujet) : StatutSujet
+  + calculerCompatibilite(compEtudiant : List<String>) : int
+}
+
+class DemandeStage {
+  - id : int
+  - reference : String
+  - statut : StatutDemande
+  - lettreMotivation : String
+  - lienCv : String [0..1]
+  - competencesEtudiant : List<String>
+  - scoreMatch : int
+  - totalCriteres : int
+  - commentaireDecision : String [0..1]
+  - dateSoumission : DateTime
+  - dateDecision : DateTime [0..1]
+  --
+  + soumettre() : void
+  + marquerEnExamen() : void
+  + accepter(motif : String) : void
+  + refuser(motif : String) : void
+  + retirer() : void
+  + {static} exporterDemandesCsv(responsable : Utilisateur) : String
+}
+
+class Notification {
+  - id : int
+  - titre : String
+  - message : String
+  - type : TypeNotification
+  - lue : boolean
+  - dateCreation : DateTime
+  --
+  + marquerLue() : void
+}
+
+class JournalAudit {
+  - id : int
+  - acteurNom : String
+  - action : String
+  - entite : String
+  - entiteId : String
+  - details : String
+  - horodatage : DateTime
+  --
+  + {static} tracer(acteur : Utilisateur, action : String, details : String) : void
+}
+
+RoleUtilisateur -[hidden]down- Entreprise
+TypeStage -[hidden]down- Utilisateur
+Entreprise -[hidden]right- Utilisateur
+SujetStage -[hidden]right- JournalAudit
+
+' Associations UML 2.5 avec multiplicites, roles et longueur adaptee
+Entreprise "1 [-entreprise]" -down- "0..* [-sujets]" SujetStage : propose >
+Utilisateur "1 [-responsable]" -- "0..* [-offres]" SujetStage : supervise >
+Utilisateur "1 [-etudiant]" -down- "0..* [-demandes]" DemandeStage : soumet >
+SujetStage "1 [-sujet]" -down- "0..* [-candidatures]" DemandeStage : recoit >
+Utilisateur "1 [-destinataire]" -right- "0..* [-notifications]" Notification : recoit >
+DemandeStage "0..1 [-demande]" -right- "0..* [-alertes]" Notification : "\ndeclenche >"
+Utilisateur "0..1 [-acteur]" -down- "0..* [-traces]" JournalAudit : genere >
+@enduml

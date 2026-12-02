@@ -1,0 +1,88 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam dpi 180
+skinparam nodesep 22
+skinparam ranksep 55
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 12
+
+skinparam actor {
+  BackgroundColor #FAF8F5
+  BorderColor #141820
+  FontColor #141820
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #141820
+  FontColor #141820
+}
+skinparam usecase {
+  BackgroundColor #FAF8F5
+  BorderColor #141820
+  ArrowColor #1D4ED8
+  FontColor #141820
+}
+skinparam arrow {
+  Color #1D4ED8
+  FontColor #141820
+  FontSize 11
+}
+
+title Diagramme de Cas d'Utilisation UML 2.5 - StagePilot
+
+actor "Etudiant" as ETU
+actor "Responsable\ndes Stages" as RESP
+
+rectangle "Systeme StagePilot (Gestion des Stages)" {
+  usecase "Gerer ses competences" as UC_SKILLS
+  usecase "Consulter les sujets\nde stage" as UC_LIST
+  usecase "Filtrer par type,\nfiliere ou places" as UC_FILT
+
+  usecase "Soumettre une demande\n(motivation & lien CV)" as UC_APPLY
+  usecase "Calculer score de\ncompatibilite (X/Y)" as UC_MATCH
+  usecase "Verifier regles\nRG-02 et RG-03" as UC_RULES
+
+  usecase "Suivre le circuit\ndu dossier (4 etapes)" as UC_TRACK
+  usecase "Imprimer l'accord\nde stage (PDF)" as UC_PRINT
+  usecase "Retirer une demande\nen attente" as UC_WITHDRAW
+
+  usecase "S'authentifier\n(JWT / Role)" as UC_AUTH
+
+  usecase "Consulter les demandes\nrecues (Triage)" as UC_INBOX
+  usecase "Statuer sur une demande\n(Examiner / Accepter / Refuser)" as UC_DECIDE
+  usecase "Decrementer places\net notifier l'etudiant" as UC_NOTIFY
+
+  usecase "Publier un nouveau\nsujet de stage" as UC_PUBLISH
+  usecase "Cloturer / Reouvrir\nun sujet de stage" as UC_TOGGLE
+  usecase "Exporter les demandes\nen CSV (UTF-8)" as UC_EXPORT
+  usecase "Consulter le journal\nd'audit horodate" as UC_AUDIT
+}
+
+' Associations Etudiant
+ETU --> UC_SKILLS
+ETU --> UC_LIST
+ETU --> UC_APPLY
+ETU --> UC_TRACK
+ETU --> UC_WITHDRAW
+ETU --> UC_AUTH
+
+' Associations Responsable
+RESP --> UC_AUTH
+RESP --> UC_INBOX
+RESP --> UC_DECIDE
+RESP --> UC_PUBLISH
+RESP --> UC_TOGGLE
+RESP --> UC_EXPORT
+RESP --> UC_AUDIT
+
+' Relations UML 2.5 <<include>> et <<extend>> (base a gauche, extension/inclusion a droite)
+UC_LIST <.. UC_FILT : <<extend>>
+UC_TRACK <.. UC_PRINT : <<extend>>\n[statut == ACCEPTEE]
+UC_APPLY ..> UC_MATCH : <<include>>
+UC_APPLY ..> UC_RULES : <<include>>
+UC_DECIDE ..> UC_NOTIFY : <<include>>
+@enduml

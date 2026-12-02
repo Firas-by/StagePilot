@@ -1,0 +1,126 @@
+@startuml
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam dpi 180
+skinparam defaultFontName "SansSerif"
+skinparam defaultFontSize 12
+
+<style>
+sequenceDiagram {
+  participant {
+    Padding 14
+  }
+}
+</style>
+
+skinparam sequence {
+  ActorBorderColor #141820
+  ActorBackgroundColor #FAF8F5
+  ParticipantBackgroundColor #FAF8F5
+  ParticipantBorderColor #141820
+  LifeLineBorderColor #64748B
+  LifeLineBackgroundColor #FFFFFF
+  ArrowColor #1D4ED8
+  DividerBackgroundColor #F2EFE9
+  DividerBorderColor #E2DDD5
+  GroupBorderColor #141820
+  GroupHeaderFontColor #141820
+}
+
+title Diagramme de Sequence UML 2.5 - Workflow Complet StagePilot
+
+actor "Etudiant" as ETU
+actor "Responsable\ndes Stages" as RESP
+participant "Interface Web\n(ES6 + GSAP)" as UI
+participant "API REST\n(Express + JWT)" as API
+participant "StageService\n(Regles Metier)" as SVC
+database "SQLite\n(stagepilot.db)" as DB
+
+== 1. Consultation des sujets et calcul de compatibilite ==
+ETU -> UI : Ouvre le catalogue des sujets
+activate UI
+UI -> API : GET /api/sujets (Bearer JWT)
+activate API
+API -> SVC : listerSujets(filtres, currentUser)
+activate SVC
+SVC -> DB : SELECT sujets_stage JOIN entreprises
+activate DB
+DB --> SVC : Sujets + competencesRequises
+deactivate DB
+SVC -> SVC : calculerCompatibilite(etudiant.competences)
+SVC --> API : Sujets enrichis (scoreMatch / totalCriteres)
+deactivate SVC
+API --> UI : 200 OK (JSON)
+deactivate API
+UI --> ETU : Affiche sujets + badges de compatibilite
+deactivate UI
+
+== 2. Soumission d'une demande de stage (avec lienCv optionnel) ==
+ETU -> UI : Selectionne SUJ-01, saisit motivation + lienCv
+activate UI
+UI -> API : POST /api/demandes {sujetId, lettreMotivation, lienCv}
+activate API
+API -> SVC : soumettreDemande({etudiantId, sujetId, ..., lienCv})
+activate SVC
+SVC -> DB : Verifie sujet OUVERT & placesRestantes > 0 (RG-02)
+SVC -> DB : Verifie absence de doublon actif (RG-03)
+alt Sujet ouvert et aucun doublon
+  SVC -> DB : INSERT INTO demandes_stage (statut='SOUMISE', lienCv)
+  SVC -> DB : INSERT INTO notifications (pour responsableId)
+  SVC -> DB : INSERT INTO journal_audit ('SOUMISSION')
+  SVC --> API : Demande creee (DOS-2026-xxx)
+  API --> UI : 201 Created
+  UI --> ETU : Anime Circuit du Dossier (Etape 1 : Soumise)
+else Doublon (409) ou sujet cloture (400)
+  SVC --> API : Erreur metier 409 / 400
+  API --> UI : Message explicite de blocage
+end
+deactivate SVC
+deactivate API
+deactivate UI
+
+== 3. Triage, decision et administration par le responsable ==
+RESP -> UI : Ouvre Boite de triage / Gestion des sujets
+activate UI
+UI -> API : GET /api/demandes + GET /api/notifications
+API --> UI : Dossiers transmis (avec lienCv)
+RESP -> UI : Statue sur DOS-2026-xxx (Accepter / Refuser)
+UI -> API : PATCH /api/demandes/:id/decision {statut, commentaireDecision}
+activate API
+API -> SVC : traiterDemande({demandeId, responsable, decision, commentaire})
+activate SVC
+alt decision == ACCEPTEE
+  SVC -> DB : UPDATE sujets_stage SET placesRestantes -= 1 (cloture si 0)
+  SVC -> DB : UPDATE demandes_stage SET statut='ACCEPTEE'
+else decision == REFUSEE [motif >= 5 car.]
+  SVC -> DB : UPDATE demandes_stage SET statut='REFUSEE', commentaireDecision
+end
+SVC -> DB : INSERT notifications + journal_audit
+SVC --> API : Demande mise a jour
+deactivate SVC
+API --> UI : 200 OK
+deactivate API
+UI --> RESP : Tampon actualise + KPIs animes
+
+opt Admin : Statut sujet ou Export CSV
+  RESP -> UI : Clique Cloturer/Reouvrir ou Exporter CSV
+  UI -> API : PATCH /api/sujets/:id/statut  |  GET /api/export/demandes.csv
+  activate API
+  API -> SVC : basculerStatutSujet(...) / exporterDemandesCsv(responsable)
+  activate SVC
+  SVC -> DB : UPDATE sujets_stage / SELECT demandes + INSERT journal_audit
+  SVC --> API : Sujet mis a jour / Flux CSV UTF-8
+  deactivate SVC
+  API --> UI : 200 OK (JSON ou text/csv)
+  deactivate API
+end
+deactivate UI
+
+== 4. Reception du verdict et Accord imprimable ==
+ETU -> UI : Consulte Circuit du Dossier / Notifications
+activate UI
+UI -> API : GET /api/demandes & GET /api/notifications
+API --> UI : Statut final + commentaireDecision
+UI --> ETU : Tampon ACCEPTEE / REFUSEE + Fiche d'Accord PDF
+deactivate UI
+@enduml

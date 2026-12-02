@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="StagePilot-UML/2.5" version="24.7.0">
+  <diagram id="diagramme_etats" name="diagramme_etats">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1410" pageHeight="730" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diagram_title" value="Diagramme d'Etats-Transitions UML 2.5 - StagePilot" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="385" y="12" width="640" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="FRM_DEM" value="Cycle de Vie : DemandeStage" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="36" y="58" width="860" height="640" as="geometry" />
+        </mxCell>
+        <mxCell id="DEM_INIT" value="" style="ellipse;html=1;shape=startState;fillColor=#141820;strokeColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="454" y="108" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="SOUMISE" value="&lt;b&gt;SOUMISE&lt;/b&gt;&lt;hr/&gt;entry / notifierResponsable(), tracerAudit(&amp;#x27;SOUMISSION&amp;#x27;)" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=2.0;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="316" y="178" width="300" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="EN_EXAMEN" value="&lt;b&gt;EN_EXAMEN&lt;/b&gt;&lt;hr/&gt;entry / notifierEtudiant(&amp;#x27;INFO&amp;#x27;)" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.5;fontColor=#92400E;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="346" y="330" width="240" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ACCEPTEE" value="&lt;b&gt;ACCEPTEE&lt;/b&gt;&lt;hr/&gt;entry / autoRetirerRG11(),&#10;debloquerAccord()" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#ECFDF5;strokeColor=#065F46;strokeWidth=1.5;fontColor=#065F46;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="66" y="512" width="236" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="RETIREE" value="&lt;b&gt;RETIREE&lt;/b&gt;&lt;hr/&gt;entry / tracerAudit(&#10;&amp;#x27;RETRAIT&amp;#x27; | &amp;#x27;RETRAIT_AUTO&amp;#x27;)" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="346" y="512" width="246" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="REFUSEE" value="&lt;b&gt;REFUSEE&lt;/b&gt;&lt;hr/&gt;entry / afficherMotifRefus()" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#FFF1F2;strokeColor=#9F1239;strokeWidth=1.5;fontColor=#9F1239;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="636" y="512" width="230" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="DEM_FINAL" value="" style="ellipse;html=1;shape=endState;fillColor=#141820;strokeColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="455" y="646" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="FRM_SUJ" value="Cycle de Vie : SujetStage" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fontFamily=Helvetica;fillColor=#FFFFFF;strokeColor=#1E3A8A;strokeWidth=1.8;fontColor=#1E3A8A;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="130" width="440" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="SUJ_INIT" value="" style="ellipse;html=1;shape=startState;fillColor=#141820;strokeColor=#141820;" vertex="1" parent="1">
+          <mxGeometry x="1138" y="188" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="OUVERT" value="&lt;b&gt;OUVERT&lt;/b&gt;&lt;hr/&gt;Candidatures actives" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#DAE8FC;strokeColor=#1D4ED8;strokeWidth=2.0;fontColor=#1E40AF;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="266" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="CLOTURE" value="&lt;b&gt;CLOTURE&lt;/b&gt;&lt;hr/&gt;RG-02 : candidatures bloquees" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontColor=#334155;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="456" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="d_init" value="soumettreDemande() [OUVERT, pas doublon, pas accepte RG-11]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="DEM_INIT" target="SOUMISE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="466" y="132" as="sourcePoint" />
+            <mxPoint x="466" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_s_acc" value="accepter() [places &gt; 0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SOUMISE" target="ACCEPTEE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="316" y="214" as="sourcePoint" />
+            <mxPoint x="150" y="512" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="150" y="214" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_s_ex" value="marquerEnExamen()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SOUMISE" target="EN_EXAMEN">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="466" y="250" as="sourcePoint" />
+            <mxPoint x="466" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_s_ref" value="refuser(motif) [len &gt;= 5]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#9F1239;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SOUMISE" target="REFUSEE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="616" y="214" as="sourcePoint" />
+            <mxPoint x="775" y="512" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="775" y="214" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_s_ret" value="retirer() /&#10;autoRetrait [RG-11]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SOUMISE" target="RETIREE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="335" y="250" as="sourcePoint" />
+            <mxPoint x="390" y="512" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="335" y="285" />
+              <mxPoint x="295" y="285" />
+              <mxPoint x="295" y="466" />
+              <mxPoint x="390" y="466" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_ex_acc" value="accepter()&#10;/ decrementerPlaces()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#065F46;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="EN_EXAMEN" target="ACCEPTEE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="346" y="364" as="sourcePoint" />
+            <mxPoint x="218" y="512" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="218" y="364" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_ex_ret" value="retirer() /&#10;autoRetrait [RG-11]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="EN_EXAMEN" target="RETIREE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="466" y="398" as="sourcePoint" />
+            <mxPoint x="466" y="512" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_ex_ref" value="refuser(motif)&#10;/ notifierEtudiant()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#9F1239;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="EN_EXAMEN" target="REFUSEE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="586" y="364" as="sourcePoint" />
+            <mxPoint x="710" y="512" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="710" y="364" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_f_acc" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#141820;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="ACCEPTEE" target="DEM_FINAL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="181" y="580" as="sourcePoint" />
+            <mxPoint x="452" y="660" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="181" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_f_ret" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#141820;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="RETIREE" target="DEM_FINAL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="466" y="580" as="sourcePoint" />
+            <mxPoint x="466" y="646" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_f_ref" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#141820;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="REFUSEE" target="DEM_FINAL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="751" y="580" as="sourcePoint" />
+            <mxPoint x="480" y="660" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="751" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_init" value="creerSujet() [places &gt; 0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="SUJ_INIT" target="OUVERT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1150" y="212" as="sourcePoint" />
+            <mxPoint x="1150" y="266" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_close" value="basculerStatutSujet('CLOTURE')&#10;ou [placesRestantes == 0]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#475569;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="OUVERT" target="CLOTURE">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="298" as="sourcePoint" />
+            <mxPoint x="1040" y="488" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="974" y="298" />
+              <mxPoint x="974" y="488" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s_open" value="basculerStatutSujet('OUVERT')&#10;/ tracerAudit('REOUVERTURE')" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#1D4ED8;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;" edge="1" parent="1" source="CLOTURE" target="OUVERT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1260" y="488" as="sourcePoint" />
+            <mxPoint x="1260" y="298" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1326" y="488" />
+              <mxPoint x="1326" y="298" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

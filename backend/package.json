@@ -1,0 +1,17 @@
+{
+  "name": "stagepilot-backend",
+  "version": "1.0.0",
+  "description": "Backend Node.js + SQLite natif pour la plateforme universitaire StagePilot (Gestion des demandes de stage)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/database/seed.js",
+    "test": "node tests/stagepilot.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
